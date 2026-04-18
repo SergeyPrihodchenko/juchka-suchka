@@ -17,6 +17,10 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
+            $table->string('phone')->nullable(); // Добавляем phone
+            $table->string('role')->default('user'); // Добавляем role
+            $table->boolean('is_active')->default(true); // Добавляем is_active
+            $table->string('avatar')->nullable(); // Добавляем avatar
             $table->rememberToken();
             $table->timestamps();
         });
